@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/gray"
+    android:paddingTop="@dimen/w_5"
+    android:paddingBottom="@dimen/w_5"
+    android:paddingLeft="@dimen/w_10"
+    android:paddingRight="@dimen/w_10"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <ImageView
+        android:id="@+id/back"
+        android:layout_width="@dimen/w_20"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_back"
+        android:adjustViewBounds="true"
+        app:tint="@color/white"/>
+
+    <TextView
+        android:id="@+id/title"
+        style="@style/WrapTextStyle"
+        android:text="@string/passkey"
+        android:layout_centerVertical="true"
+        android:layout_centerInParent="true"
+        android:textAllCaps="true"
+        android:textSize="@dimen/ts_14"/>
+
+    <ImageView
+        android:id="@+id/settings"
+        android:layout_width="@dimen/w_20"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_settings"
+        android:adjustViewBounds="true"
+        android:layout_alignParentEnd="true"
+        app:tint="@color/white"
+        android:visibility="gone"/>
+
+</RelativeLayout>

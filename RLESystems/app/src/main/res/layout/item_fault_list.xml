@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout>
+
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingLeft="@dimen/w_10"
+        android:paddingRight="@dimen/w_10"
+        android:paddingTop="@dimen/w_5"
+        android:paddingBottom="@dimen/w_5"
+        android:gravity="center_vertical">
+
+        <ImageView
+            android:id="@+id/icon"
+            android:layout_width="@dimen/w_20"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true"/>
+
+        <TextView
+            android:id="@+id/label"
+            style="@style/WrapTextStyle"
+            android:layout_weight="1"
+            android:textAllCaps="true"
+            android:textStyle="bold"
+            android:layout_marginLeft="@dimen/w_10"
+            android:textColor="@color/gray"
+            android:textSize="@dimen/ts_14"/>
+
+        <TextView
+            android:id="@+id/clear"
+            style="@style/WrapTextStyle"
+            android:layout_width="@dimen/w_90"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/w_8"
+            android:paddingBottom="@dimen/w_8"
+            android:text="@string/clear"
+            android:textSize="@dimen/ts_14"
+            android:gravity="center"
+            android:layout_marginLeft="@dimen/w_8"
+            android:background="@drawable/bg_rect_white_black_selector"/>
+
+    </LinearLayout>
+</layout>

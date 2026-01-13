@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.SplashActivity"
+    android:orientation="vertical"
+    android:keepScreenOn="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <include layout="@layout/child_titlebar_bottom"
+            android:id="@+id/title_bar"/>
+
+        <TextView
+            android:id="@+id/sub_title"
+            android:layout_marginTop="@dimen/w_10"
+            style="@style/TextStyle"
+            android:text="@string/actual"
+            android:textAllCaps="true"
+            android:textColor="@color/colorPrimary"
+            android:gravity="center"
+            android:textSize="@dimen/ts_18"/>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_marginTop="@dimen/w_10"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginBottom="@dimen/w_30">
+
+            <com.americanproducts.f4dualcontrol.core.customview.GaugeView
+                android:id="@+id/gauge_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"/>
+
+            <TextView
+                android:id="@+id/aux_value"
+                style="@style/WrapTextStyle"
+                android:text="0"
+                android:layout_marginLeft="@dimen/w_20"
+                android:layout_centerVertical="true"
+                android:textSize="@dimen/ts_20"
+                android:textStyle="bold"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintLeft_toLeftOf="parent"/>
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.5"/>
+
+            <com.americanproducts.f4dualcontrol.core.customview.VerticalThreeStateSwitch
+                android:id="@+id/aux_switch"
+                android:layout_width="@dimen/w_60"
+                android:layout_height="@dimen/w_280"
+                app:layout_constraintLeft_toLeftOf="@id/guideline"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:visibility="invisible"/>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/two_step_parent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintLeft_toLeftOf="@id/guideline"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:rotation="-90"
+                android:visibility="invisible">
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/two_step_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/w_60"
+                    android:thumb="@drawable/thumb_black"
+                    app:switchMinWidth="@dimen/w_240"
+                    app:track="@drawable/switch_track"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintLeft_toLeftOf="parent"/>
+
+                <TextView
+                    android:layout_width="@dimen/w_60"
+                    android:layout_height="@dimen/w_60"
+                    android:text="@string/off"
+                    android:textAllCaps="true"
+                    android:textColor="@color/white"
+                    android:gravity="center"
+                    android:textSize="@dimen/ts_16"
+                    android:rotation="90"
+                    app:layout_constraintLeft_toLeftOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"/>
+
+
+                <TextView
+                    android:layout_width="@dimen/w_60"
+                    android:layout_height="@dimen/w_60"
+                    android:text="@string/manual"
+                    android:textAllCaps="true"
+                    android:textColor="@color/white"
+                    android:gravity="center"
+                    android:textSize="@dimen/ts_12"
+                    android:rotation="90"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintRight_toRightOf="parent"/>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="0.5"
+            android:layout_marginLeft="@dimen/w_20"
+            android:layout_marginRight="@dimen/w_20"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/indicator_shutoff"
+                style="@style/TextStyle"
+                android:text="Auto shutoff in 60 sec"
+                android:textAllCaps="true"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:gravity="center"
+                android:maxLines="1"
+                android:padding="@dimen/w_3"
+                android:visibility="gone"/>
+
+            <TextView
+                android:id="@+id/indicator_busy"
+                style="@style/TextStyle"
+                android:text="@string/system_busy"
+                android:textAllCaps="true"
+                android:textStyle="bold"
+                android:textColor="@color/orange"
+                android:gravity="center"
+                android:maxLines="1"
+                android:padding="@dimen/w_3"
+                android:visibility="gone"/>
+
+            <TextView
+                android:id="@+id/indicator_compressor_fault"
+                style="@style/TextStyle"
+                android:text="@string/compressor_overrun_fault"
+                android:textAllCaps="true"
+                android:textStyle="bold"
+                android:textColor="@color/colorPrimary"
+                android:gravity="center"
+                android:maxLines="1"
+                android:padding="@dimen/w_3"
+                android:visibility="gone"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:minWidth="500dp"
+    android:padding="@dimen/w_15">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_rect_white_5"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/title"
+            style="@style/TextStyle"
+            android:gravity="center"
+            android:padding="@dimen/w_10"
+            android:textColor="@color/blue"
+            android:textSize="@dimen/ts_18"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_marginTop="@dimen/w_20"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:hintTextColor="@color/divider"
+            android:hint="@string/target_psi"
+            android:layout_marginLeft="@dimen/w_20"
+            android:layout_marginRight="@dimen/w_20"
+            >
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/psi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/ts_20"
+                android:inputType="numberDecimal"
+                android:imeOptions="actionNext"
+                />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            >
+
+            <TextView
+                android:layout_marginLeft="@dimen/w_20"
+                style="@style/WrapTextStyle"
+                android:id="@+id/set"
+                android:layout_height="match_parent"
+                android:textColor="@color/blue"
+                android:padding="@dimen/w_20"
+                android:text="@string/set"
+                android:layout_gravity="center"
+                android:textAllCaps="true"
+                android:textSize="@dimen/ts_18"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

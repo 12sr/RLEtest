@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.SplashActivity"
+    android:orientation="vertical">
+
+    <include android:id="@+id/titlebar"
+        layout="@layout/child_titlebar_bottom"/>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:id="@+id/fault_info"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:layout_marginTop="@dimen/w_10"
+                android:id="@+id/listview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingLeft="@dimen/w_5"
+                android:paddingRight="@dimen/w_5"/>
+
+            <LinearLayout
+                android:layout_marginTop="@dimen/w_10"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/w_10"
+                android:layout_marginLeft="@dimen/w_5"
+                android:layout_marginRight="@dimen/w_5"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/fault_code"
+                    style="@style/WrapTextStyle"
+                    android:layout_weight="1"
+                    android:text="FaultCode:1022343"
+                    android:textSize="@dimen/ts_14"/>
+
+                <TextView
+                    android:id="@+id/clear_all"
+                    style="@style/WrapTextStyle"
+                    android:layout_width="@dimen/w_90"
+                    android:layout_height="wrap_content"
+                    android:text="@string/clear_all"
+                    android:paddingTop="@dimen/w_8"
+                    android:paddingBottom="@dimen/w_8"
+                    android:textSize="@dimen/ts_14"
+                    android:gravity="center"
+                    android:layout_marginLeft="@dimen/w_10"
+                    android:background="@drawable/bg_rect_white_black_selector"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/empty_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/no_fault"
+            android:textAllCaps="true"
+            android:textColor="@color/black"
+            android:textSize="@dimen/ts_20"
+            android:layout_centerInParent="true"
+            android:visibility="gone"/>
+
+    </RelativeLayout>
+
+
+
+
+</LinearLayout>

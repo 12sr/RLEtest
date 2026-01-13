@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.SplashActivity"
+    android:orientation="vertical">
+
+    <androidx.drawerlayout.widget.DrawerLayout
+        android:id="@+id/drawer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <include layout="@layout/child_titlebar_bottom"
+                android:id="@+id/title_bar"/>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/sub_title"
+                        android:layout_marginTop="@dimen/w_10"
+                        style="@style/TextStyle"
+                        android:text="@string/actual"
+                        android:textAllCaps="true"
+                        android:textColor="@color/colorPrimary"
+                        android:gravity="center"
+                        android:textSize="@dimen/ts_18"/>
+
+                    <RelativeLayout
+                        android:layout_marginTop="@dimen/w_10"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1">
+
+                        <com.americanproducts.f4dualcontrol.core.customview.GaugeView
+                            android:id="@+id/gauge_view"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"/>
+
+
+                        <TextView
+                            android:id="@+id/left_value"
+                            style="@style/WrapTextStyle"
+                            android:text="0"
+                            android:layout_marginLeft="@dimen/w_20"
+                            android:layout_centerVertical="true"
+                            android:textSize="@dimen/ts_20"
+                            android:textStyle="bold"/>
+
+                        <TextView
+                            android:id="@+id/right_value"
+                            style="@style/WrapTextStyle"
+                            android:text="0"
+                            android:layout_marginRight="@dimen/w_20"
+                            android:layout_centerVertical="true"
+                            android:layout_alignParentEnd="true"
+                            android:textSize="@dimen/ts_20"
+                            android:textStyle="bold"/>
+
+                    </RelativeLayout>
+
+                    <LinearLayout
+                        android:layout_marginTop="@dimen/w_10"
+                        android:layout_marginLeft="@dimen/w_30"
+                        android:layout_marginRight="@dimen/w_30"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <LinearLayout
+                            android:id="@+id/m1_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:background="@drawable/bg_rect_gray_selector"
+                            android:padding="@dimen/w_3">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:text="@string/m1"
+                                android:textAllCaps="true"
+                                android:textColor="@color/black"
+                                android:gravity="center"
+                                android:textSize="@dimen/ts_14"
+                                android:paddingLeft="@dimen/w_5"
+                                android:paddingRight="@dimen/w_5"/>
+
+                            <TextView
+                                android:layout_marginTop="@dimen/w_3"
+                                android:id="@+id/memory_1_name"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:textAllCaps="true"
+                                android:textColor="@color/black"
+                                android:gravity="center"
+                                android:textSize="@dimen/ts_12"
+                                android:paddingLeft="@dimen/w_5"
+                                android:paddingRight="@dimen/w_5"
+                                android:lines="2"/>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/m2_parent"
+                            android:layout_marginLeft="@dimen/w_20"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:background="@drawable/bg_rect_gray_selector"
+                            android:padding="@dimen/w_3">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:text="@string/m2"
+                                android:textAllCaps="true"
+                                android:textColor="@color/black"
+                                android:gravity="center"
+                                android:textSize="@dimen/ts_14"
+                                android:paddingLeft="@dimen/w_5"
+                                android:paddingRight="@dimen/w_5"/>
+
+                            <TextView
+                                android:id="@+id/memory_2_name"
+                                android:layout_marginTop="@dimen/w_3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:textAllCaps="true"
+                                android:textColor="@color/black"
+                                android:gravity="center"
+                                android:textSize="@dimen/ts_12"
+                                android:paddingLeft="@dimen/w_5"
+                                android:paddingRight="@dimen/w_5"
+                                android:lines="2"/>
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_marginTop="@dimen/w_5"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/w_10">
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1"/>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/left_target"
+                            android:orientation="vertical"/>
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1"/>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/both_target"
+                            android:orientation="vertical"/>
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1"/>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/right_target"
+                            android:orientation="vertical"/>
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/spring_mode_left"
+                    android:layout_marginTop="@dimen/w_10"
+                    android:layout_marginLeft="@dimen/w_10"
+                    style="@style/TextStyle"
+                    android:layout_width="wrap_content"
+                    android:text="@string/left"
+                    android:textAllCaps="true"
+                    android:gravity="center"
+                    android:textSize="@dimen/ts_16"
+                    android:textColor="@color/divider"
+                    app:layout_constraintLeft_toLeftOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"/>
+
+                <TextView
+                    android:id="@+id/spring_mode_right"
+                    android:layout_marginTop="@dimen/w_10"
+                    android:layout_marginRight="@dimen/w_10"
+                    style="@style/TextStyle"
+                    android:layout_width="wrap_content"
+                    android:text="@string/right"
+                    android:textAllCaps="true"
+                    android:textColor="@color/divider"
+                    app:layout_constraintRight_toRightOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    android:gravity="center"
+                    android:textSize="@dimen/ts_16"/>
+
+                <LinearLayout
+                    android:id="@+id/indicator_parent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    app:layout_constraintRight_toRightOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/spring_mode_right"
+                    android:layout_margin="@dimen/w_10"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:id="@+id/fault_indicator_img"
+                        android:layout_width="@dimen/w_40"
+                        android:layout_height="wrap_content"
+                        android:adjustViewBounds="true"
+                        android:src="@drawable/ic_warning"
+                        />
+
+                    <TextView
+                        android:id="@+id/fault_indicator_label"
+                        style="@style/WrapTextStyle"
+                        android:text="@string/warning"
+                        android:layout_centerVertical="true"
+                        android:textSize="@dimen/ts_16"
+                        android:textStyle="bold"
+                        android:includeFontPadding="false"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/tank_parent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/w_10"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    app:layout_constraintTop_toBottomOf="@id/spring_mode_left"
+                    app:layout_constraintLeft_toLeftOf="parent"
+                    android:visibility="gone">
+
+                    <TextView
+                        style="@style/WrapTextStyle"
+                        android:text="@string/tank"
+                        android:layout_centerVertical="true"
+                        android:textSize="@dimen/ts_16"
+                        android:textStyle="bold"
+                        android:textAllCaps="true"
+                        android:includeFontPadding="false"/>
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:id="@+id/tank_value"
+                            style="@style/WrapTextStyle"
+                            android:layout_width="@dimen/w_70"
+                            android:layout_centerVertical="true"
+                            android:textSize="@dimen/ts_16"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            app:layout_constraintLeft_toLeftOf="@id/bg_tank"
+                            app:layout_constraintRight_toRightOf="@id/bg_tank"
+                            app:layout_constraintTop_toTopOf="@id/bg_tank"
+                            app:layout_constraintBottom_toBottomOf="@id/bg_tank"
+                            android:singleLine="true"
+                            android:paddingBottom="@dimen/w_5"/>
+
+                        <ImageView
+                            android:id="@+id/bg_tank"
+                            android:layout_width="@dimen/w_70"
+                            android:layout_height="wrap_content"
+                            android:src="@drawable/ic_tank_mode"
+                            android:adjustViewBounds="true"
+                            app:layout_constraintLeft_toLeftOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"/>
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                </LinearLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </LinearLayout>
+
+        <include android:id="@+id/navigation_menu"
+            layout="@layout/layout_navigation_menu"/>
+
+    </androidx.drawerlayout.widget.DrawerLayout>
+
+</LinearLayout>

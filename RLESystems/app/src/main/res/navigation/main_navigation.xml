@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main_navigation"
+    app:startDestination="@id/deviceFragment">
+
+    <fragment
+        android:id="@+id/deviceFragment"
+        android:name="com.americanproducts.f4dualcontrol.ui.main.device.DeviceFragment"
+        tools:layout="@layout/fragment_device"
+        android:label="">
+
+        <action
+            android:id="@+id/action_go_to_home"
+            app:destination="@id/homeFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.americanproducts.f4dualcontrol.ui.main.home.HomeFragment"
+        tools:layout="@layout/fragment_home"
+        android:label="">
+
+
+        <action
+            android:id="@+id/action_go_to_status"
+            app:destination="@id/statusFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+
+        <action
+            android:id="@+id/action_go_to_debug"
+            app:destination="@id/debugFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+
+        <action
+            android:id="@+id/action_go_to_fault"
+            app:destination="@id/faultFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+
+        <action
+            android:id="@+id/action_go_to_aux"
+            app:destination="@id/auxFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+
+        <action
+            android:id="@+id/action_go_to_tank_pressure"
+            app:destination="@id/tankPressure"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+
+        <action
+            android:id="@+id/action_go_to_data"
+            app:destination="@id/dataFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+
+        <action
+            android:id="@+id/action_go_to_config"
+            app:destination="@id/configFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+
+        <action
+            android:id="@+id/action_go_to_firmware"
+            app:destination="@id/firmwareFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+
+        <action
+            android:id="@+id/action_go_to_memory_settings"
+            app:destination="@id/memoryFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/debugFragment"
+        android:name="com.americanproducts.f4dualcontrol.ui.main.debug.DebugFragment"
+        tools:layout="@layout/fragment_debug"
+        android:label="">
+    </fragment>
+
+    <fragment
+        android:id="@+id/faultFragment"
+        android:name="com.americanproducts.f4dualcontrol.ui.main.fault.FaultFragment"
+        tools:layout="@layout/fragment_fault"
+        android:label="">
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/statusFragment"
+        android:name="com.americanproducts.f4dualcontrol.ui.main.status.DiagnosticsFragment"
+        tools:layout="@layout/fragment_diagnostic"
+        android:label="">
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/auxFragment"
+        android:name="com.americanproducts.f4dualcontrol.ui.main.auxport.AuxFragment"
+        tools:layout="@layout/fragment_aux"
+        android:label="">
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/tankPressure"
+        android:name="com.americanproducts.f4dualcontrol.ui.main.tankmode.TankPressureFragment"
+        tools:layout="@layout/fragment_tank_pressure"
+        android:label="">
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/memoryFragment"
+        android:name="com.americanproducts.f4dualcontrol.ui.main.memory.MemoryFragment"
+        tools:layout="@layout/fragment_config"
+        android:label="">
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/dataFragment"
+        android:name="com.americanproducts.f4dualcontrol.ui.main.data.DataFragment"
+        tools:layout="@layout/fragment_data"
+        android:label="">
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/configFragment"
+        android:name="com.americanproducts.f4dualcontrol.ui.main.config.ConfigFragment"
+        tools:layout="@layout/fragment_config"
+        android:label="">
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/firmwareFragment"
+        android:name="com.americanproducts.f4dualcontrol.ui.main.firmware.FirmwareFragment"
+        tools:layout="@layout/fragment_config"
+        android:label="">
+
+    </fragment>
+</navigation>

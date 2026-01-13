@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.SplashActivity"
+    android:orientation="vertical">
+
+    <include android:id="@+id/titlebar"
+        layout="@layout/child_titlebar_bottom"/>
+
+    <LinearLayout
+        android:layout_margin="@dimen/w_20"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_vertical">
+
+        <CheckBox
+            android:id="@+id/fast_log"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/fast_log"/>
+
+        <CheckBox
+            android:layout_marginTop="@dimen/w_10"
+            android:id="@+id/abnormal_log"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/abnormal_log"/>
+
+        <Button
+            android:layout_marginTop="@dimen/w_20"
+            android:id="@+id/download"
+            style="@style/BtnStyle"
+            android:paddingLeft="@dimen/w_30"
+            android:paddingRight="@dimen/w_30"
+            android:text="@string/start_download"
+            android:layout_gravity="center_horizontal"/>
+
+        <Button
+            android:layout_marginTop="@dimen/w_20"
+            android:id="@+id/clear"
+            style="@style/BtnStyle"
+            android:paddingLeft="@dimen/w_30"
+            android:paddingRight="@dimen/w_30"
+            android:text="@string/clear_data"
+            android:layout_gravity="center_horizontal"/>
+
+    </LinearLayout>
+
+
+</LinearLayout>

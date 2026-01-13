@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:minWidth="500dp"
+    android:padding="@dimen/w_15"
+    >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_rect_white_5"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/title"
+            style="@style/TextStyle"
+            android:text="Title"
+            android:gravity="center"
+            android:paddingTop="@dimen/w_15"
+            android:textColor="@color/blue"
+            android:textSize="@dimen/ts_18"/>
+
+        <TextView
+            android:id="@+id/message"
+            style="@style/TextStyle"
+            android:text="message"
+            android:gravity="center"
+            android:paddingTop="@dimen/w_10"
+            android:paddingLeft="@dimen/w_10"
+            android:paddingRight="@dimen/w_10"
+            android:textSize="@dimen/ts_16"/>
+
+        <View
+            android:layout_marginTop="@dimen/w_20"
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:background="@color/divider"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:paddingRight="@dimen/w_10">
+
+            <TextView
+                style="@style/WrapTextStyle"
+                android:id="@+id/negative"
+                android:layout_height="match_parent"
+                android:textColor="@color/black"
+                android:padding="@dimen/w_15"
+                android:text="@string/yes"
+                android:layout_gravity="center"
+                android:textAllCaps="true"
+                android:textSize="@dimen/ts_18"/>
+
+            <TextView
+                android:layout_marginLeft="@dimen/w_20"
+                style="@style/WrapTextStyle"
+                android:id="@+id/positive"
+                android:layout_height="match_parent"
+                android:textColor="@color/blue"
+                android:padding="@dimen/w_15"
+                android:text="@string/no"
+                android:layout_gravity="center"
+                android:textAllCaps="true"
+                android:textSize="@dimen/ts_18"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

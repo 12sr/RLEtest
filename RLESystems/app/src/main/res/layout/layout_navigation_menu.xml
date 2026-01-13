@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.navigation.NavigationView android:id="@+id/nav_view"
+    android:layout_width="@dimen/w_240"
+    android:layout_height="match_parent"
+    android:background="@color/colorPrimary"
+    android:padding="@dimen/w_5"
+    android:layout_gravity="end"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/nav_back"
+                android:layout_width="@dimen/w_30"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_arrow_right"
+                android:padding="@dimen/w_5"
+                app:tint="@color/white"/>
+
+            <TextView
+                android:layout_marginTop="@dimen/w_10"
+                android:id="@+id/units"
+                style="@style/TextStyle"
+                android:text="@string/units"
+                android:layout_height="@dimen/w_40"
+                android:background="@drawable/bg_rect_black_alpha"
+                android:paddingLeft="@dimen/w_10"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textAllCaps="true"
+                android:textStyle="bold"/>
+
+            <LinearLayout
+                android:layout_marginTop="@dimen/w_10"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/w_40"
+                android:background="@drawable/bg_rect_black_alpha"
+                android:gravity="center"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/WrapTextStyle"
+                    android:text="@string/dark_mode"
+                    android:paddingLeft="@dimen/w_10"
+                    android:gravity="center"
+                    android:textColor="@color/white"
+                    android:textAllCaps="true"
+                    android:textStyle="bold"/>
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:layout_marginLeft="@dimen/w_20"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/w_30"
+                    />
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_marginTop="@dimen/w_10"
+                android:id="@+id/tank_mode"
+                style="@style/TextStyle"
+                android:text="@string/tank_settings"
+                android:layout_height="@dimen/w_40"
+                android:background="@drawable/bg_rect_black_alpha"
+                android:paddingLeft="@dimen/w_10"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textAllCaps="true"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/memory_settings"
+                style="@style/TextStyle"
+                android:layout_height="46dp"
+                android:layout_marginTop="@dimen/w_10"
+                android:background="@drawable/bg_rect_black_alpha"
+                android:gravity="center"
+                android:paddingLeft="@dimen/w_10"
+                android:text="@string/memory_settings"
+                android:textAllCaps="true"
+                android:textColor="@color/white"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_marginTop="@dimen/w_10"
+                android:id="@+id/aux_port"
+                style="@style/TextStyle"
+                android:text="@string/aux_port"
+                android:layout_height="@dimen/w_40"
+                android:background="@drawable/bg_rect_black_alpha"
+                android:paddingLeft="@dimen/w_10"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textAllCaps="true"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_marginTop="@dimen/w_10"
+                android:id="@+id/faults"
+                style="@style/TextStyle"
+                android:text="@string/faults"
+                android:layout_height="@dimen/w_40"
+                android:background="@drawable/bg_rect_black_alpha"
+                android:paddingLeft="@dimen/w_10"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textAllCaps="true"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_marginTop="@dimen/w_10"
+                android:id="@+id/status"
+                style="@style/TextStyle"
+                android:text="@string/diagnostics"
+                android:layout_height="@dimen/w_40"
+                android:background="@drawable/bg_rect_black_alpha"
+                android:paddingLeft="@dimen/w_10"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textAllCaps="true"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_marginTop="@dimen/w_10"
+                android:id="@+id/bluetooth_settings"
+                style="@style/TextStyle"
+                android:text="@string/bluetooth_settings"
+                android:layout_height="@dimen/w_40"
+                android:background="@drawable/bg_rect_black_alpha"
+                android:paddingLeft="@dimen/w_10"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textAllCaps="true"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_marginTop="@dimen/w_10"
+                android:id="@+id/sprint_setup"
+                style="@style/TextStyle"
+                android:text="@string/spring_setup"
+                android:layout_height="@dimen/w_40"
+                android:background="@drawable/bg_rect_black_alpha"
+                android:paddingLeft="@dimen/w_10"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textAllCaps="true"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_marginTop="@dimen/w_10"
+                android:id="@+id/contact_us"
+                style="@style/TextStyle"
+                android:text="@string/contact_us"
+                android:layout_height="@dimen/w_40"
+                android:background="@drawable/bg_rect_black_alpha"
+                android:paddingLeft="@dimen/w_10"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textAllCaps="true"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_marginTop="@dimen/w_10"
+                android:id="@+id/firmware"
+                style="@style/TextStyle"
+                android:text="@string/firmware"
+                android:layout_height="@dimen/w_40"
+                android:background="@drawable/bg_rect_black_alpha"
+                android:paddingLeft="@dimen/w_10"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textAllCaps="true"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_marginTop="@dimen/w_10"
+                android:id="@+id/data"
+                style="@style/TextStyle"
+                android:text="@string/data_log"
+                android:layout_height="@dimen/w_40"
+                android:background="@drawable/bg_rect_black_alpha"
+                android:paddingLeft="@dimen/w_10"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textAllCaps="true"
+                android:textStyle="bold"
+                android:visibility="visible"/>
+
+            <TextView
+                android:layout_marginTop="@dimen/w_10"
+                android:id="@+id/config"
+                style="@style/TextStyle"
+                android:text="@string/variable_config"
+                android:layout_height="@dimen/w_40"
+                android:background="@drawable/bg_rect_black_alpha"
+                android:paddingLeft="@dimen/w_10"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textAllCaps="true"
+                android:textStyle="bold"
+                android:visibility="gone"/>
+
+            <TextView
+                android:layout_marginTop="@dimen/w_10"
+                android:id="@+id/debug"
+                style="@style/TextStyle"
+                android:text="@string/debug"
+                android:layout_height="@dimen/w_40"
+                android:background="@drawable/bg_rect_black_alpha"
+                android:paddingLeft="@dimen/w_10"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textAllCaps="true"
+                android:textStyle="bold"
+                android:visibility="gone"/>
+
+
+
+
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</com.google.android.material.navigation.NavigationView>

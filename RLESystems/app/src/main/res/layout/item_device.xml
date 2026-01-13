@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout>
+
+    <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        tools:context=".ui.SplashActivity"
+        android:orientation="vertical"
+        app:cardElevation="@dimen/w_3"
+        app:cardUseCompatPadding="true"
+        app:cardCornerRadius="@dimen/w_5"
+        app:cardBackgroundColor="@color/white">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/w_10"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/name"
+                style="@style/WrapTextStyle"
+                android:textSize="@dimen/ts_16"
+                android:textStyle="bold"
+                />
+
+            <TextView
+                android:layout_below="@id/name"
+                android:layout_marginTop="@dimen/w_5"
+                android:id="@+id/mac"
+                style="@style/WrapTextStyle"
+                android:textSize="@dimen/ts_14"
+                />
+
+            <TextView
+                android:id="@+id/connect_status"
+                style="@style/WrapTextStyle"
+                android:layout_alignParentEnd="true"
+                android:layout_alignBottom="@+id/mac"
+                android:textSize="@dimen/ts_14" />
+        </RelativeLayout>
+
+    </androidx.cardview.widget.CardView>
+</layout>

@@ -1,0 +1,15 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android" >
+
+    <item>
+        <shape>
+            <size
+                android:height="@dimen/w_60"
+                android:width="@dimen/w_60" />
+
+            <solid android:color="@android:color/transparent" />
+        </shape>
+    </item>
+
+    <item android:drawable="@drawable/circle_black"/>
+
+</layer-list>

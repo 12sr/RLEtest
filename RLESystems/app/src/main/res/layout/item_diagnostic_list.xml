@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout>
+    <data>
+        <variable
+            name="status"
+            type="com.americanproducts.f4dualcontrol.data.other.DiagnosticEntity" />
+    </data>
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingLeft="@dimen/w_10"
+        android:paddingRight="@dimen/w_10"
+        android:paddingBottom="@dimen/w_5"
+        android:paddingTop="@dimen/w_5"
+        android:gravity="center_vertical">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="0.3">
+
+            <androidx.constraintlayout.utils.widget.ImageFilterView
+                android:id="@+id/icon"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/w_45"
+                android:adjustViewBounds="true"
+                />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/status"
+            style="@style/TextStyle"
+            android:layout_width="0dp"
+            android:layout_weight="0.4"
+            android:textStyle="bold"
+            android:textColor="@color/green"
+            android:gravity="center"
+            android:textSize="@dimen/ts_14"/>
+
+        <TextView
+            android:id="@+id/hour_meter"
+            android:layout_width="0dp"
+            android:layout_weight="0.3"
+            style="@style/TextStyle"
+            android:textColor="@color/black"
+            android:gravity="center"
+            android:textSize="@dimen/ts_14"/>
+
+    </LinearLayout>
+</layout>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:paddingTop="@dimen/w_5"
+    android:paddingBottom="@dimen/w_10"
+    android:paddingLeft="@dimen/w_10"
+    android:paddingRight="@dimen/w_10"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:gravity="center">
+
+    <TextView
+        android:id="@+id/label"
+        style="@style/WrapTextStyle"
+        android:text="@string/left"
+        android:layout_centerVertical="true"
+        android:layout_centerInParent="true"
+        android:textAllCaps="true"
+        android:textSize="@dimen/ts_20"
+        android:textColor="@color/black"
+        android:textStyle="bold"
+        />
+
+    <ImageView
+        android:layout_marginTop="@dimen/w_5"
+        android:id="@+id/increase"
+        android:layout_width="@dimen/w_40"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_arrow_top_selector"
+        android:adjustViewBounds="true"
+        android:clickable="true"
+        android:focusable="true"
+         />
+
+    <LinearLayout
+        android:id="@+id/target_parent"
+        android:layout_marginTop="@dimen/w_8"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <TextView
+            android:id="@+id/title"
+            style="@style/WrapTextStyle"
+            android:text="@string/target"
+            android:textAllCaps="true"
+            android:textSize="@dimen/ts_12"/>
+
+        <TextView
+            android:layout_marginTop="@dimen/w_5"
+            android:id="@+id/target_value"
+            style="@style/TextStyle"
+            android:layout_width="@dimen/w_60"
+            android:layout_height="@dimen/w_35"
+            android:text="0"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:background="@drawable/bg_rect_gray_selector"
+            android:gravity="center"
+            android:singleLine="true"/>
+
+    </LinearLayout>
+
+    <ImageView
+        android:layout_marginTop="@dimen/w_8"
+        android:id="@+id/decrease"
+        android:layout_width="@dimen/w_40"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_arrow_bottom_selector"
+        android:adjustViewBounds="true"
+        android:clickable="true"
+        android:focusable="true"/>
+</LinearLayout>

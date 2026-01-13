@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#ef3328</color>
+    <color name="colorPrimaryDark">#ad2227</color>
+    <color name="colorAccent">#ef3328</color>
+    <color name="gray">#c1c1c1</color>
+
+    <color name="transparent">#00000000</color>
+    <color name="black">#000000</color>
+    <color name="white">#ffffff</color>
+
+
+    <color name="main_color">#201924</color>
+    <color name="gradient_endcolor">#201924</color>
+
+    <color name="white_gray">#dddddd</color>
+
+    <color name="divider">#666666</color>
+    <color name="blue">#219EF1</color>
+
+    <color name="thirty_black">#4D000000</color>
+    <color name="green">#10C613</color>
+    <color name="gray_pressed">#aba6a6</color>
+
+    <color name="half_black">#80000000</color>
+    <color name="orange">#C89F0D</color>
+</resources>
