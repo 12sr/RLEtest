@@ -11,6 +11,7 @@ import android.content.IntentFilter;
 import android.net.Uri;
 import android.os.Handler;
 import android.provider.Settings;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -270,12 +271,12 @@ public class DeviceFragment extends BaseFragment<FragmentDeviceBinding> implemen
     }
 
     private void scan() {
-//        if (!TextUtils.isEmpty(sharedHelper.getDeviceMac())) {
-//            viewModel.connect(sharedHelper.getDeviceMac());
-//        }else {
-//            viewModel.scan();
-//        }
-        viewModel.scan();
+        if (!TextUtils.isEmpty(sharedHelper.getDeviceMac())) {
+            viewModel.connect(sharedHelper.getDeviceMac());
+        }else {
+            viewModel.scan();
+        }
+//        viewModel.scan();
     }
 
     /**

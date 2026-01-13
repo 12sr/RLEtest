@@ -13,6 +13,7 @@ import android.os.Environment;
 import android.os.Handler;
 import android.provider.MediaStore;
 import android.view.LayoutInflater;
+import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModelProviders;
@@ -84,8 +85,10 @@ public class DataFragment extends BaseFragment<FragmentDataBinding> {
         binding.clear.setOnClickListener(v -> viewModel.addWriteData(new WriteObject(UUIDType.DIAGNOSTIC_DATA_LOG, ByteUtil.intToByteArray(10, 1))));
 
         binding.fastLog.setOnClickListener(v -> viewModel.addWriteData(new WriteObject(UUIDType.DIAGNOSTIC_FAST_LOG, ByteUtil.intToByteArray(binding.fastLog.isChecked() ? 1 : 0, 1))));
+        binding.fastLog.setVisibility(View.GONE);
 
         binding.abnormalLog.setOnClickListener(v -> viewModel.addWriteData(new WriteObject(UUIDType.DIAGNOSTIC_ABNORMAL_LOG, ByteUtil.intToByteArray(binding.abnormalLog.isChecked() ? 1 : 0, 1))));
+        binding.abnormalLog.setVisibility(View.GONE);
 
         LocalBroadcastManager.getInstance(requireActivity()).registerReceiver(disconnectedReceiver, new IntentFilter(AppConst.BROADCAST_DEVICE_DISCONNECTED));
     }

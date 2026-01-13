@@ -3,6 +3,7 @@ package com.americanproducts.f4dualcontrol.core.utils;
 import android.app.Activity;
 import android.app.Dialog;
 import android.graphics.drawable.ColorDrawable;
+import android.os.Handler;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
@@ -20,6 +21,7 @@ import com.americanproducts.f4dualcontrol.core.interfaces.DialogButtonCallback;
 import com.americanproducts.f4dualcontrol.core.interfaces.MemoryInfoDialogCallback;
 import com.americanproducts.f4dualcontrol.core.interfaces.MemoryInfoChangedCallback;
 import com.americanproducts.f4dualcontrol.core.interfaces.PinCodeCallback;
+import com.americanproducts.f4dualcontrol.core.interfaces.SensitivityLevelChanged;
 import com.americanproducts.f4dualcontrol.core.interfaces.SpringSetupChanged;
 import com.americanproducts.f4dualcontrol.core.interfaces.TargetPSICallback;
 import com.americanproducts.f4dualcontrol.core.interfaces.TargetValueCallback;
@@ -29,6 +31,7 @@ import com.americanproducts.f4dualcontrol.databinding.DialogDefaultBinding;
 import com.americanproducts.f4dualcontrol.databinding.DialogMemorySettingBinding;
 import com.americanproducts.f4dualcontrol.databinding.DialogMemoryValueSetBinding;
 import com.americanproducts.f4dualcontrol.databinding.DialogPinSetBinding;
+import com.americanproducts.f4dualcontrol.databinding.DialogSensitivityLevelBinding;
 import com.americanproducts.f4dualcontrol.databinding.DialogSpringsetupBinding;
 import com.americanproducts.f4dualcontrol.databinding.DialogTargetPressureSetBinding;
 import com.americanproducts.f4dualcontrol.databinding.DialogTargetPsiBinding;
@@ -503,6 +506,8 @@ public class DialogUtils {
         binding.leftRight.setChecked(isLeftRight);
         binding.frontRear.setChecked(!isLeftRight);
 
+        binding.cancel.setOnClickListener(view -> dialog.dismiss());
+        
         binding.set.setOnClickListener(v -> {
             if (callback != null)
                 callback.springSetupChanged(binding.leftRight.isChecked());
@@ -512,6 +517,83 @@ public class DialogUtils {
 
         dialog.show();
     }
+
+    private static int getSelectedSensitivityLevel(DialogSensitivityLevelBinding binding) {
+        int checkedId = binding.sensitivityGroup.getCheckedRadioButtonId();
+    // conversion from radio button to internal value
+        if (checkedId == R.id.sensitivity_high) {
+            return 0;  // HIGH (top button)
+        } else if (checkedId == R.id.sensitivity_medium) {
+            return 1;  // MEDIUM
+        } else if (checkedId == R.id.sensitivity_low) {
+            return 2;  // LOW
+        } else if (checkedId == R.id.sensitivity_off) {
+            return 3;  // OFF (bottom button)
+        }
+        return -1; // (shouldn't happen)
+    }
+
+
+    public static void showSensitivityLevelDialog(Activity activity, int currentSensitivity, @Nullable SensitivityLevelChanged callback){
+
+        if (activity.isFinishing())
+            return;
+
+        final Dialog dialog = new Dialog(activity);
+        dialog.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
+        dialog.setCancelable(true);
+        Window window = dialog.getWindow();
+        WindowManager.LayoutParams wlp = window.getAttributes();
+
+        wlp.flags &= ~WindowManager.LayoutParams.FLAG_DIM_BEHIND;
+        window.setAttributes(wlp);
+
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+
+        DialogSensitivityLevelBinding binding = DialogSensitivityLevelBinding.inflate(activity.getLayoutInflater());
+
+        dialog.setContentView(binding.getRoot());
+        callback.sensitivityLevelChanged( -1 );  // force read
+        binding.sensitivityGroup.clearCheck();
+        // similar to re-reading after write--async wait for device response
+        new Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                   switch (callback.getSensitivityLevel()) {
+                        case 0:
+                           binding.sensitivityGroup.check(R.id.sensitivity_high);
+                           break;
+                        case 1:
+                          binding.sensitivityGroup.check(R.id.sensitivity_medium);
+                          break;
+                        case 2:
+                          binding.sensitivityGroup.check(R.id.sensitivity_low);
+                          break;
+                        case 3:
+                           binding.sensitivityGroup.check(R.id.sensitivity_off);
+                          break;
+                       default:
+                         // Clear all selections if invalid value
+                           binding.sensitivityGroup.clearCheck();
+                           break;
+        }}
+        }, 300);
+
+        binding.cancel.setOnClickListener(view -> dialog.dismiss());
+
+        binding.set.setOnClickListener(v -> {
+            // Use the selectedSensitivity value (0=HIGH, 1=MEDIUM, 2=LOW, 3=OFF)
+            if (callback != null) {
+                int selectedSensitivity = getSelectedSensitivityLevel( binding );
+                callback.sensitivityLevelChanged(selectedSensitivity);
+            }
+
+            dialog.dismiss();
+        });
+
+        dialog.show();
+    }
+
 
     public static void showTargetPSISetDialog(Activity activity, float auxValue, String unit, @NonNull TargetPSICallback callback){
         if (activity.isFinishing())

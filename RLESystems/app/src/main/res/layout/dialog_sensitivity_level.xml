@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:minWidth="500dp"
+    android:padding="@dimen/w_15">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_rect_white_5"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/title"
+            style="@style/TextStyle"
+            android:text="@string/sensitivity_level"
+            android:textAllCaps="true"
+            android:gravity="center"
+            android:padding="@dimen/w_10"
+            android:textColor="@color/blue"
+            android:textSize="@dimen/ts_18"/>
+
+        <RadioGroup
+            android:id="@+id/sensitivity_group"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_margin="@dimen/w_10"
+            android:layout_gravity="center_horizontal">
+
+            <RadioButton
+                android:id="@+id/sensitivity_high"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/high"
+                android:gravity="center_vertical"
+                android:textAllCaps="true"
+                android:checked="true"
+                android:layout_marginBottom="@dimen/w_5"/>
+
+            <RadioButton
+                android:id="@+id/sensitivity_medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/medium"
+                android:gravity="center_vertical"
+                android:textAllCaps="true"
+                android:checked="false"
+                android:layout_marginBottom="@dimen/w_5"/>
+
+            <RadioButton
+                android:id="@+id/sensitivity_low"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/low"
+                android:gravity="center_vertical"
+                android:textAllCaps="true"
+                android:checked="false"
+                android:layout_marginBottom="@dimen/w_5"/>
+
+            <RadioButton
+                android:id="@+id/sensitivity_off"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/off"
+                android:gravity="center_vertical"
+                android:textAllCaps="true"
+                android:checked="false"/>
+
+        </RadioGroup>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="@dimen/w_5">
+
+            <TextView
+                android:id="@+id/cancel"
+                style="@style/WrapTextStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:textColor="@color/blue"
+                android:padding="@dimen/w_10"
+                android:text="@string/cancel"
+                android:layout_gravity="center"
+                android:textAllCaps="true"
+                android:textSize="@dimen/ts_18"
+                android:layout_marginRight="@dimen/w_40"/>
+
+            <TextView
+                android:id="@+id/set"
+                style="@style/WrapTextStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:textColor="@color/blue"
+                android:padding="@dimen/w_10"
+                android:text="@string/set"
+                android:layout_gravity="center"
+                android:textAllCaps="true"
+                android:textSize="@dimen/ts_18"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

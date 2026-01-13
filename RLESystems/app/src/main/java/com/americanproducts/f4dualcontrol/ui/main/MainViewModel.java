@@ -137,6 +137,11 @@ public class MainViewModel extends CoreViewModel {
         addWriteData(new WriteObject(UUIDType.CALIBRATION_VAR_CONFIG, idB));
     }
 
+    public void readSensitivityLevel() {
+        byte[] idB = ByteUtil.intToByteArray(ByteUtil.VAR_CONFIG_SENSITIVITY_LEVEL, 2);
+        addWriteData(new WriteObject(UUIDType.CALIBRATION_VAR_CONFIG, idB));
+    }
+
     public void addReadNotifyData(ReadNotifyObject readNotifyObject) {
         readNotifyData.add(readNotifyObject);
         readNotify();
@@ -554,6 +559,8 @@ public class MainViewModel extends CoreViewModel {
         @Override
         public void onConnectSuccess(BleDevice bleDevice, BluetoothGatt gatt, int status) {
             connectedDevice = bleDevice;
+            // debug try to fix reconnection
+            //sharedHelper.setDeviceMac(bleDevice.getMac());
             deviceConnected.onNext(bleDevice);
             deviceDisconnected.onNext(false);
             showProgressDialog.onNext(false);

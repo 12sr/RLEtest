@@ -188,4 +188,8 @@
     <string name="spring_setup">Spring Setup</string>
     <string name="front">Front</string>
     <string name="rear">Rear</string>
+    <string name="sensitivity_level">Sensitivity</string>
+    <string name="high">High</string>
+    <string name="low">Low</string>
+    <string name="medium">Medium</string>
 </resources>

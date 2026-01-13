@@ -10,7 +10,7 @@ import java.security.MessageDigest;
 
 public class FirmwareUtil {
     public static final int FIRMWARE_VERSION_THRESHOLD = 241108;
-    private static String filePath = "Firestone_FW241108.bin";
+    private static String filePath = "Firestone_FW251002.bin";
     private static String rmFilePath = "Firestone_RM_240725.bin";
     private Context context;
     private OTACallback callback;

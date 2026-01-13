@@ -4,7 +4,11 @@ import android.app.ProgressDialog;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 
+import androidx.activity.EdgeToEdge;
 import androidx.annotation.Nullable;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.viewbinding.ViewBinding;
 
 import com.americanproducts.f4dualcontrol.R;
@@ -27,7 +31,23 @@ public abstract class BaseActivity<Binding extends ViewBinding> extends BaseInje
         super.onCreate(savedInstanceState);
 
         binding = inflateBinding(getLayoutInflater());
+        EdgeToEdge.enable(this);
         setContentView(binding.getRoot());
+
+    // Handle SDK 35+ edge-to-edge default
+        ViewCompat.setOnApplyWindowInsetsListener( binding.getRoot(), (view, windowInsets) -> {
+            androidx.core.graphics.Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+
+            // Apply top, bottom adjustment
+            view.setPadding(
+                    view.getPaddingLeft(),
+                    insets.top,
+                    view.getPaddingRight(),
+                    insets.bottom
+            );
+
+            return windowInsets;
+        });
 
 
         initializeUI();

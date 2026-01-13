@@ -91,6 +91,19 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/sensitivity_level"
+                style="@style/TextStyle"
+                android:layout_height="46dp"
+                android:layout_marginTop="@dimen/w_10"
+                android:background="@drawable/bg_rect_black_alpha"
+                android:gravity="center"
+                android:paddingLeft="@dimen/w_10"
+                android:text="Sensitivity"
+                android:textAllCaps="true"
+                android:textColor="@color/white"
+                android:textStyle="bold" />
+
+            <TextView
                 android:layout_marginTop="@dimen/w_10"
                 android:id="@+id/aux_port"
                 style="@style/TextStyle"
@@ -144,7 +157,7 @@
 
             <TextView
                 android:layout_marginTop="@dimen/w_10"
-                android:id="@+id/sprint_setup"
+                android:id="@+id/spring_setup"
                 style="@style/TextStyle"
                 android:text="@string/spring_setup"
                 android:layout_height="@dimen/w_40"

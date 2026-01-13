@@ -25,6 +25,7 @@ import com.americanproducts.f4dualcontrol.core.enums.UnitType;
 import com.americanproducts.f4dualcontrol.core.interfaces.DialogButtonCallback;
 import com.americanproducts.f4dualcontrol.core.interfaces.OTACallback;
 import com.americanproducts.f4dualcontrol.core.interfaces.PinCodeCallback;
+import com.americanproducts.f4dualcontrol.core.interfaces.SensitivityLevelChanged;
 import com.americanproducts.f4dualcontrol.core.interfaces.SpringSetupChanged;
 import com.americanproducts.f4dualcontrol.core.interfaces.TargetValueCallback;
 import com.americanproducts.f4dualcontrol.core.interfaces.UnitChanged;
@@ -43,7 +44,7 @@ import com.americanproducts.f4dualcontrol.ui.main.MainViewModel;
 import com.americanproducts.f4dualcontrol.ui.main.WebViewActivity;
 import com.americanproducts.f4dualcontrol.ui.main.tankmode.TankPressureFragment;
 
-public class HomeFragment extends BaseFragment<FragmentHomeBinding> implements UnitChanged, SpringSetupChanged, OTACallback {
+public class HomeFragment extends BaseFragment<FragmentHomeBinding> implements UnitChanged, SpringSetupChanged, SensitivityLevelChanged, OTACallback {
 
     private TargetView leftTargetView, rightTargetView, bothTargetView;
 
@@ -59,6 +60,7 @@ public class HomeFragment extends BaseFragment<FragmentHomeBinding> implements U
     private boolean shouldCheckFirmwareAgain = false;
 
     private boolean isLeftRightMode = true;
+    private int sensitivityLevel = 0;
 
     private enum Target {
         LEFT,
@@ -106,7 +108,8 @@ public class HomeFragment extends BaseFragment<FragmentHomeBinding> implements U
         binding.navigationMenu.data.setOnClickListener(v -> goData());
         binding.navigationMenu.config.setOnClickListener(v -> goConfig());
         binding.navigationMenu.bluetoothSettings.setOnClickListener(view -> viewModel.addReadNotifyData(new ReadNotifyObject(CONTROL_BLE_PIN_SETTINGS, ReadNotifyObject.DataType.READ)));
-        binding.navigationMenu.sprintSetup.setOnClickListener(view-> DialogUtils.showSpringSetupDialog(requireActivity(), isLeftRightMode, this));
+        binding.navigationMenu.springSetup.setOnClickListener(view-> DialogUtils.showSpringSetupDialog(requireActivity(), isLeftRightMode, this));
+        binding.navigationMenu.sensitivityLevel.setOnClickListener(view-> DialogUtils.showSensitivityLevelDialog(requireActivity(), sensitivityLevel, this));
 
         binding.navigationMenu.memorySettings.setOnClickListener(v -> goMemorySettings());
 
@@ -129,6 +132,9 @@ public class HomeFragment extends BaseFragment<FragmentHomeBinding> implements U
     public void initializeVM() {
         viewModel = ViewModelProviders.of(requireActivity(), viewModelFactory).get(MainViewModel.class);
         viewModel.readSpringMode();
+
+
+       // viewModel.readSensitivityLevel();
     }
 
     @Override
@@ -252,8 +258,11 @@ public class HomeFragment extends BaseFragment<FragmentHomeBinding> implements U
                     System.arraycopy(data, 2, varData, 0, 4);
 
                     if (ByteUtil.byteToInt16(id) == ByteUtil.VAR_CONFIG_SPRING_MODE) {
-                        isLeftRightMode = ByteUtil.byteToInt32(varData) == 0;
+                       isLeftRightMode = ByteUtil.byteToInt32(varData) == 0;
                         updateSpringMode();
+                    }
+                    if (ByteUtil.byteToInt16(id) == ByteUtil.VAR_CONFIG_SENSITIVITY_LEVEL) {
+                        sensitivityLevel = ByteUtil.byteToInt32(varData);
                     }
                 }
             });
@@ -583,6 +592,37 @@ public class HomeFragment extends BaseFragment<FragmentHomeBinding> implements U
         }
     }
 
+    @Override
+    public void sensitivityLevelChanged(int level) {
+        if (level < 0) {
+            viewModel.readSensitivityLevel();
+        }
+        else
+        if (level != sensitivityLevel) {
+            byte[] idB = ByteUtil.intToByteArray(ByteUtil.VAR_CONFIG_SENSITIVITY_LEVEL, 2);
+            byte[] dataB = ByteUtil.intToByteArray(level, 4);
+
+            byte[] result = new byte[idB.length + dataB.length];
+            System.arraycopy(idB, 0, result, 0, idB.length);
+            System.arraycopy(dataB, 0, result, idB.length, dataB.length);
+
+            viewModel.addWriteData(new WriteObject(UUIDType.CALIBRATION_VAR_CONFIG, result));
+
+            //read data after some delay
+            new Handler().postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    viewModel.readSensitivityLevel();
+                }
+
+            }, 300);
+        }
+        }
+
+    @Override
+    public int getSensitivityLevel() {
+        return sensitivityLevel;
+    }
     @Override
     public void onFileSize(int fileSize) {
 

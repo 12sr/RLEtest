@@ -21,14 +21,16 @@
             android:id="@+id/fast_log"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/fast_log"/>
+            android:text="@string/fast_log"
+            />
 
         <CheckBox
             android:layout_marginTop="@dimen/w_10"
             android:id="@+id/abnormal_log"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/abnormal_log"/>
+            android:text="@string/abnormal_log"
+            />
 
         <Button
             android:layout_marginTop="@dimen/w_20"
@@ -37,7 +39,8 @@
             android:paddingLeft="@dimen/w_30"
             android:paddingRight="@dimen/w_30"
             android:text="@string/start_download"
-            android:layout_gravity="center_horizontal"/>
+            android:layout_gravity="center_horizontal"
+            />
 
         <Button
             android:layout_marginTop="@dimen/w_20"

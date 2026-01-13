@@ -10,6 +10,9 @@ import java.nio.charset.StandardCharsets;
 public class ByteUtil {
 
     public static final int VAR_CONFIG_RESET_HOURS = 91;
+    public static final int VAR_CONFIG_SENSITIVITY_LEVEL = 88;
+
+
     public static final int VAR_CONFIG_SPRING_MODE = 21;
 
     public static int byteToInt32(byte[] data) {
